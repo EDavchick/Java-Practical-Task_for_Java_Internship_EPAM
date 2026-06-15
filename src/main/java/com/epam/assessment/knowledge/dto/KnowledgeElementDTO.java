@@ -1,0 +1,27 @@
+package com.epam.assessment.knowledge.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+/*
+"id" : 3,
+  "question" : "Who is the director and writer of movie Star Wars 'A New Hope'?",
+  "answer" : "George Lucas",
+  "category" : "Culture",
+  "lastAsked" : "2026-01-30T16:51:36",
+  "history" : [ true ]
+ */
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class KnowledgeElementDTO {
+    private String question;
+    private String answer;
+    private String category; // topic
+    private LocalDateTime lastAsked;
+    private List<Boolean> history;
+}
