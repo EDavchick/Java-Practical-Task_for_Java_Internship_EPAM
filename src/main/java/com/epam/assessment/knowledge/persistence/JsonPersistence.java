@@ -63,12 +63,17 @@ public class JsonPersistence implements KnowledgeBankPersistence {
         objectMapper = new ObjectMapper();
         try {
             knowledgeBankDTO = objectMapper.readValue(
-                    new File(String.valueOf(appProp)), KnowledgeBankDTO.class);
+                    new File(appProp), KnowledgeBankDTO.class);
         } catch (IOException e) {
             e.printStackTrace();
         }
 
-        return convertToKnowledgeBank(knowledgeBankDTO);
+        try{
+            return convertToKnowledgeBank(knowledgeBankDTO);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
     }
 
     @Override
