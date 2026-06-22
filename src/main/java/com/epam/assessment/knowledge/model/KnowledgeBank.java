@@ -1,13 +1,14 @@
 package com.epam.assessment.knowledge.model;
 
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
+import lombok.*;
+
 import java.util.List;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Getter
+@Setter
 public class KnowledgeBank {
     private List<KnowledgeElement> elements;
 }

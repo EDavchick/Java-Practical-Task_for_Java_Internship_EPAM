@@ -10,5 +10,5 @@ import java.util.List;
 @Getter
 @Setter
 public class KnowledgeBankDTO {
-    private List<KnowledgeElementDTO> element;
+    private List<KnowledgeElementDTO> elements;
 }
