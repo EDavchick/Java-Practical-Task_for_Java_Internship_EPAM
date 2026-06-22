@@ -36,6 +36,9 @@ public class JsonPersistence implements KnowledgeBankPersistence {
         objectMapper.registerModule(new JavaTimeModule());
         objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
         objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
+
+        modelMapper.typeMap(KnowledgeElement.class, KnowledgeElementDTO.class)
+                .addMapping(KnowledgeElement::getTopic, KnowledgeElementDTO::setCategory);
     }
 
     private KnowledgeBank convertToKnowledgeBank(List<KnowledgeElementDTO> knowledgeElementDTOList) {
