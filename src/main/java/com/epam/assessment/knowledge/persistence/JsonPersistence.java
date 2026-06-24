@@ -39,6 +39,8 @@ public class JsonPersistence implements KnowledgeBankPersistence {
 
         modelMapper.typeMap(KnowledgeElement.class, KnowledgeElementDTO.class)
                 .addMapping(KnowledgeElement::getTopic, KnowledgeElementDTO::setCategory);
+        modelMapper.typeMap(KnowledgeElementDTO.class, KnowledgeElement.class)
+                .addMapping(KnowledgeElementDTO::getCategory, KnowledgeElement::setTopic);
     }
 
     private KnowledgeBank convertToKnowledgeBank(List<KnowledgeElementDTO> knowledgeElementDTOList) {
@@ -62,6 +64,7 @@ public class JsonPersistence implements KnowledgeBankPersistence {
             e.printStackTrace();
         }
 
+        System.out.println(elementDTOList);
         return convertToKnowledgeBank(elementDTOList);
     }
 
