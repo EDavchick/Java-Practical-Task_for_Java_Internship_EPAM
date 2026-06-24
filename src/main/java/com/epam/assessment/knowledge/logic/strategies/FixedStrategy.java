@@ -20,14 +20,17 @@ public class FixedStrategy implements QuestionSelectionStrategy {
             throw new IllegalArgumentException();
         }
 
+        return getKnowledgeElement(elements);
+    }
+
+    private KnowledgeElement getKnowledgeElement(List<KnowledgeElement> elements) {
         KnowledgeElement knowledgeElement = new KnowledgeElement();
-        knowledgeElement.setId(questionIndex + 1);
-        knowledgeElement.setTopic(knowledgeElement.getTopic());
-        knowledgeElement.setQuestion(knowledgeElement.getQuestion());
-        knowledgeElement.setAnswer(knowledgeElement.getAnswer());
-        knowledgeElement.setLastAsked(knowledgeElement.getLastAsked());
-        knowledgeElement.setHistory(knowledgeElement.getHistory());
-        System.out.println(knowledgeElement);
+        knowledgeElement.setId(elements.get(questionIndex).getId());
+        knowledgeElement.setTopic(elements.get(questionIndex).getTopic());
+        knowledgeElement.setQuestion(elements.get(questionIndex).getQuestion());
+        knowledgeElement.setAnswer(elements.get(questionIndex).getAnswer());
+        knowledgeElement.setLastAsked(elements.get(questionIndex).getLastAsked());
+        knowledgeElement.setHistory(elements.get(questionIndex).getHistory());
         return knowledgeElement;
     }
 }
