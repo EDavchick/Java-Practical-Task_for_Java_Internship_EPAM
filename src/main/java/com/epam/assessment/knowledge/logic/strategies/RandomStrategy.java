@@ -14,7 +14,7 @@ public class RandomStrategy implements QuestionSelectionStrategy{
         int min = 0;
         int max = elements.size() - 1;
         int randomInRange = random.nextInt((max - min) + 1) + min;
-        System.out.println("random number in function: " + randomInRange);
+//        System.out.println("random number in function: " + randomInRange);
 
         return elements.get(randomInRange);
     }

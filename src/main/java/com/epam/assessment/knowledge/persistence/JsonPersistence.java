@@ -64,7 +64,7 @@ public class JsonPersistence implements KnowledgeBankPersistence {
             e.printStackTrace();
         }
 
-        System.out.println(elementDTOList);
+//        System.out.println(elementDTOList);
         return convertToKnowledgeBank(elementDTOList);
     }
 

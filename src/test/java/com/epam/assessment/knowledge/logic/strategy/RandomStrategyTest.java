@@ -35,7 +35,7 @@ public class RandomStrategyTest {
         int min = 0;
         int max = elements.size() - 1;
         int randomInRange = random.nextInt((max - min) + 1) + min;
-        System.out.println("random number in test: " + randomInRange);
+//        System.out.println("random number in test: " + randomInRange);
         assertNotNull(firstRandomElement, "Selected question should not be null");
         assertEquals(elements.get(randomInRange).getQuestion(), firstRandomElement.getQuestion(),
                 "First random selection should return the random question");
