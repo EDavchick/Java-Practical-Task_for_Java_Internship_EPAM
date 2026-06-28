@@ -3,6 +3,7 @@ package com.epam.assessment.knowledge;
 import com.epam.assessment.knowledge.logic.strategies.QuestionSelectionStrategy;
 import com.epam.assessment.knowledge.model.KnowledgeBank;
 import com.epam.assessment.knowledge.persistence.KnowledgeBankPersistence;
+import com.epam.assessment.knowledge.ui.ConsoleUserInterface;
 import org.springframework.context.annotation.*;
 
 @Configuration
@@ -11,16 +12,21 @@ import org.springframework.context.annotation.*;
 public class KnowledgeApp {
     private KnowledgeBankPersistence knowledgeBankPersistence;
     private QuestionSelectionStrategy questionSelectionStrategy;
+    private ConsoleUserInterface consoleUserInterface;
 
     public KnowledgeApp(
             KnowledgeBankPersistence knowledgeBankPersistence,
-            QuestionSelectionStrategy questionSelectionStrategy) {
+            QuestionSelectionStrategy questionSelectionStrategy,
+            ConsoleUserInterface consoleUserInterface) {
         this.knowledgeBankPersistence = knowledgeBankPersistence;
         this.questionSelectionStrategy = questionSelectionStrategy;
+        this.consoleUserInterface = consoleUserInterface;
     }
 
     public void run() {
         KnowledgeBank bank = knowledgeBankPersistence.load();
+//        System.out.println(bank);
+        consoleUserInterface.startInteractiveGame(bank);
     }
 
     public static void main(String[] args) {
