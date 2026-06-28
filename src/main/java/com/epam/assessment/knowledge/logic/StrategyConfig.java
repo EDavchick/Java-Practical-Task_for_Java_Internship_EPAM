@@ -1,8 +1,6 @@
 package com.epam.assessment.knowledge.logic;
 
-import com.epam.assessment.knowledge.logic.strategies.FixedStrategy;
-import com.epam.assessment.knowledge.logic.strategies.QuestionSelectionStrategy;
-import com.epam.assessment.knowledge.logic.strategies.SequentialStrategy;
+import com.epam.assessment.knowledge.logic.strategies.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,6 +16,8 @@ public class StrategyConfig {
     ){
         if (strategyName.equals("FIXED")) return new FixedStrategy(questionIndex);
         else if (strategyName.equals("SEQUENTIAL")) return new SequentialStrategy();
+        else if (strategyName.equals("RANDOM")) return new RandomStrategy();
+        else if (strategyName.equals("ADAPTIVE")) return new AdaptiveStrategy();
         else throw new IllegalArgumentException("The strategy " + strategyName + " does not exist!");
     }
 }
