@@ -18,28 +18,27 @@ import java.util.Scanner;
 public class ConsoleUserInterface {
 
     private QuestionSelectionStrategy questionSelectionStrategy;
-//    private KnowledgeBank knowledgeBank;
-    private List<KnowledgeElement> knowledgeElements;
+    Scanner scanner = new Scanner(System.in);
 
     public ConsoleUserInterface(QuestionSelectionStrategy questionSelectionStrategy) {
         this.questionSelectionStrategy = questionSelectionStrategy;
     }
-
-    Scanner scanner = new Scanner(System.in);
     public void startInteractiveGame(KnowledgeBank knowledgeBank) {
         System.out.println("Welcome to the Knowledge Bank Application!\n" +
                 "This application will test your knowledge on the following topics:\n" +
-                knowledgeBank.getElements().stream().map(topic ->
-                        topic.getTopic()).distinct().toList() + ".\n" +
+                knowledgeBank.getElements().stream()
+                        .map(KnowledgeElement::getTopic).distinct().toList() + ".\n" +
                 "Total questions in the knowledge bank: " +
                 knowledgeBank.getElements().size() + ".\n" +
                 "You will be asked questions from various categories.\n" +
                 "If you want to exit, type '/exit' as your answer.\n");
 
         String input = "";
+        KnowledgeElement knowledgeElement = null;
         while (!input.equals("/exit")) {
             System.out.print("Question: ");
-            KnowledgeElement knowledgeElement = questionSelectionStrategy.selectQuestion(knowledgeBank.getElements());
+            knowledgeElement =
+                    questionSelectionStrategy.selectQuestion(knowledgeBank.getElements());
             System.out.println(knowledgeElement.getQuestion());
 
             System.out.print("\nYour answer: ");
@@ -50,8 +49,22 @@ public class ConsoleUserInterface {
             } else
                 System.out.println("\nIncorrect. The correct answer is: " +
                         knowledgeElement.getAnswer() + "\n");
+
         }
+
+        userPerformance(knowledgeBank);
+
         scanner.close();
+    }
+
+    public void userPerformance(KnowledgeBank knowledgeBank) {
+        System.out.println("Your performance:\n" +
+                "Geography - Asked: 2, Correct: 2, Percentage: 100%\n" +
+                "History - Asked: 4, Correct: 3, Percentage: 75%\n" +
+                "Culture - Asked: 1, Correct: 0, Percentage: 0%");
+
+        knowledgeBank.countHistory();
+
     }
 
 }

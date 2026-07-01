@@ -61,7 +61,7 @@ public class JsonPersistence implements KnowledgeBankPersistence {
         try {
             elementDTOList = objectMapper.readValue(new File(dataFilePath), new TypeReference<List<KnowledgeElementDTO>>() {});
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new RuntimeException();
         }
 
 //        System.out.println(elementDTOList);
@@ -82,7 +82,7 @@ public class JsonPersistence implements KnowledgeBankPersistence {
         }
     }
 
-    //
+    // unnecessary functions
 
     private KnowledgeElementDTO convertToKnowledgeElementDTO(KnowledgeElement knowledgeElement) {
         KnowledgeElementDTO knowledgeElementDTO = modelMapper.map(knowledgeElement, KnowledgeElementDTO.class);
