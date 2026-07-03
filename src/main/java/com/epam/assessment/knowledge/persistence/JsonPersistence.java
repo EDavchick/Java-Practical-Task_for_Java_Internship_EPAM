@@ -57,7 +57,7 @@ public class JsonPersistence implements KnowledgeBankPersistence {
     public KnowledgeBank load() {
         log.info("My message: Attempt to load a Knowledge Bank from elements list");
 
-        List<KnowledgeElementDTO> elementDTOList = List.of();
+        List<KnowledgeElementDTO> elementDTOList;
         try {
             elementDTOList = objectMapper.readValue(new File(dataFilePath), new TypeReference<List<KnowledgeElementDTO>>() {});
         } catch (IOException e) {
@@ -82,7 +82,7 @@ public class JsonPersistence implements KnowledgeBankPersistence {
         }
     }
 
-    // unnecessary functions
+    // /////////////////////// unnecessary functions
 
     private KnowledgeElementDTO convertToKnowledgeElementDTO(KnowledgeElement knowledgeElement) {
         KnowledgeElementDTO knowledgeElementDTO = modelMapper.map(knowledgeElement, KnowledgeElementDTO.class);

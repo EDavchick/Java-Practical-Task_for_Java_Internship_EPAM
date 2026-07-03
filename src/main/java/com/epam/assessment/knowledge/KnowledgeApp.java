@@ -25,8 +25,8 @@ public class KnowledgeApp {
 
     public void run() {
         KnowledgeBank bank = knowledgeBankPersistence.load();
-//        System.out.println(bank);
         consoleUserInterface.startInteractiveGame(bank);
+        knowledgeBankPersistence.save(bank);
     }
 
     public static void main(String[] args) {

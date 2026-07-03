@@ -1,16 +1,16 @@
 package com.epam.assessment.knowledge.ui;
 
-import com.epam.assessment.knowledge.dto.KnowledgeBankDTO;
-import com.epam.assessment.knowledge.dto.KnowledgeElementDTO;
 import com.epam.assessment.knowledge.logic.strategies.QuestionSelectionStrategy;
 import com.epam.assessment.knowledge.model.KnowledgeBank;
 import com.epam.assessment.knowledge.model.KnowledgeElement;
+import com.epam.assessment.knowledge.model.TopicStatistics;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-import java.util.Scanner;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
 
 @Component
 @Getter
@@ -34,8 +34,10 @@ public class ConsoleUserInterface {
                 "If you want to exit, type '/exit' as your answer.\n");
 
         String input = "";
-        KnowledgeElement knowledgeElement = null;
-        while (!input.equals("/exit")) {
+        KnowledgeElement knowledgeElement;
+        Map<String, TopicStatistics> currentResult = new HashMap<>();
+
+        while (true) {
             System.out.print("Question: ");
             knowledgeElement =
                     questionSelectionStrategy.selectQuestion(knowledgeBank.getElements());
@@ -44,27 +46,48 @@ public class ConsoleUserInterface {
             System.out.print("\nYour answer: ");
             input = scanner.nextLine();
 
+            if (input.equals("/exit")) break;
+
+            String topic = knowledgeElement.getTopic();
+
+            List<Boolean> allHistory = knowledgeElement.getHistory();
+            if (allHistory == null) {
+                allHistory = new ArrayList<>();
+                knowledgeElement.setHistory(allHistory);
+            }
+
+            knowledgeElement.setLastAsked(LocalDateTime.now());
+
+            if (!currentResult.containsKey(topic)) {
+                currentResult.put(topic, new TopicStatistics(0, 0));
+            }
+            currentResult.get(topic).setAskedQuestions(currentResult.get(topic).getAskedQuestions() + 1);
+
             if (input.equals(knowledgeElement.getAnswer())) {
                 System.out.println("\nCorrect! Well done.\n");
-            } else
-                System.out.println("\nIncorrect. The correct answer is: " +
-                        knowledgeElement.getAnswer() + "\n");
-
+                currentResult.get(topic).setCorrectAnswers(currentResult.get(topic).getCorrectAnswers() + 1);
+                allHistory.add(true);
+            } else {
+                System.out.println("\nIncorrect. The correct answer is: " + knowledgeElement.getAnswer() + "\n");
+                allHistory.add(false);
+            }
         }
 
-        userPerformance(knowledgeBank);
+        System.out.println("Your performance:");
+        for (Map.Entry<String, TopicStatistics> statisticsEntry : currentResult.entrySet()) {
+            System.out.println(statisticsEntry.getKey() + " - " + statisticsEntry.getValue());
+        }
 
         scanner.close();
     }
 
-    public void userPerformance(KnowledgeBank knowledgeBank) {
-        System.out.println("Your performance:\n" +
-                "Geography - Asked: 2, Correct: 2, Percentage: 100%\n" +
-                "History - Asked: 4, Correct: 3, Percentage: 75%\n" +
-                "Culture - Asked: 1, Correct: 0, Percentage: 0%");
-
-        knowledgeBank.countHistory();
-
-    }
-
 }
+
+// //
+/// /
+/// /            String formattedDate = lastAskedTime.atZone(ZoneOffset.UTC).format(formatter);
+/// /            if (lastAskedTime == null){
+/// /                lastAskedTime.format(formatter);
+/// /            }
+/// /            System.out.println("formattedDate " + formattedDate);
+/// /            knowledgeElement.setLastAsked(lastAskedTime); // how to set a LocalDateTime?

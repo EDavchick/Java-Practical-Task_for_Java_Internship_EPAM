@@ -1,5 +1,6 @@
 package com.epam.assessment.knowledge.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 

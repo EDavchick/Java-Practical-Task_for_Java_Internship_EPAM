@@ -1,5 +1,6 @@
 package com.epam.assessment.knowledge.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -23,6 +24,7 @@ public class KnowledgeElementDTO {
     private String question;
     private String answer;
     private String category; // topic
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime lastAsked;
     private List<Boolean> history;
 }
